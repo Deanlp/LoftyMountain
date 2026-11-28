@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lofty Mountain Views</title>
-<meta name="description" content="Lofty Mountain Views — a double-volume loft apartment in Cape Town with exposed brick, a mezzanine bedroom and big views to the mountain.">
+<meta name="description" content="Lofty Mountain Views — a double-volume loft apartment in Cape Town that sleeps 4, with two bedrooms, two bathrooms, a fully fitted kitchen and big views to the mountain.">
 <link rel="artifact-thumbnail" href="img/lounge.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,16 +144,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="wrap">
   <div>
    <h1>Lofty<span>Mountain Views</span></h1>
-   <p class="lede">A double-volume loft in Cape Town, with exposed brick, a floating staircase up to the bedroom, and floor-to-ceiling windows that frame the mountain.</p>
+   <p class="lede">A double-volume loft in Cape Town for up to four guests, with exposed brick, a steel staircase to the upper level, and floor-to-ceiling windows that frame the mountain.</p>
    <div class="cta">
     <a class="btn" href="#book">Check availability</a>
     <a class="btn ghost" href="#photos">See the photos</a>
    </div>
    <div class="facts">
-    <div><b>Loft</b>double-volume living</div>
-    <div><b>1 bedroom</b>mezzanine level</div>
-    <div><b>Double bed</b>hotel-white linen</div>
-    <div><b>High floor</b>mountain &amp; city views</div>
+    <div><b>Sleeps 4</b>double-volume loft</div>
+    <div><b>2 bedrooms</b>king &amp; queen beds</div>
+    <div><b>2 bathrooms</b>fresh towels supplied</div>
+    <div><b>Full kitchen</b>fully equipped</div>
    </div>
   </div>
   <div class="window">
@@ -168,8 +168,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
    <h2>Wake up above the city</h2>
    <p style="margin-top:22px">Lofty Mountain Views is a warehouse-style loft apartment set high above the streets of Cape Town. The living area rises a full two storeys, with a wall of original-look brick on one side and a grid of steel-framed windows on the other — so the light, and the mountain, fill the room from morning to evening.</p>
-   <p>Downstairs is for living: a deep green sofa, a live-edge timber coffee table, a TV on an oak console, and two bar chairs pulled up to the window for coffee with a view. A steel-railed staircase takes you up to the bedroom, tucked away on its own level.</p>
-   <p>It's an easy, quiet base for a couple or a solo traveller — whether you're in town for the beaches, the winelands, or work.</p>
+   <p>Downstairs is for living: a deep green sofa, a live-edge timber coffee table, a TV on an oak console, and two bar chairs pulled up to the window for coffee with a view. A steel-railed staircase takes you to the upper level. There are two bedrooms, one with a king bed and one with a queen, and two bathrooms, so nobody queues in the morning. The fully fitted kitchen has everything you need to cook, from appliances to crockery and cutlery, and a study nook with a desk gives you a proper place to work.</p>
+   <p>It's an easy, quiet base for a family, two couples or colleagues travelling together, whether you're in town for the beaches, the winelands or work.</p>
   </div>
   <div>
    <div class="wide"><img src="img/lounge.jpg" alt="Lounge with green sofa, timber coffee table, copper lamp and window view of the mountain"></div>
@@ -219,7 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <div class="house">
     <div><b>Check-in</b><span>From 14:00</span></div>
     <div><b>Check-out</b><span>By 10:00</span></div>
-    <div><b>Guests</b><span>Ideal for 2</span></div>
+    <div><b>Guests</b><span>Sleeps up to 4</span></div>
     <div><b>House rules</b><span>No parties or events, no smoking indoors</span></div>
    </div>
    <p class="note" style="margin-top:14px">Check-in times and house rules shown here are typical defaults; confirm the details on the Airbnb listing.</p>
@@ -232,7 +232,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <label>Arrive<input type="date" id="f-in"></label>
     <label>Leave<input type="date" id="f-out"></label>
    </div>
-   <label>Guests<select id="f-guests"><option>1</option><option selected>2</option></select></label>
+   <label>Guests<select id="f-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
    <label>Your question<textarea id="f-msg" placeholder="e.g. Is there parking, and can we check in early?"></textarea></label>
    <button class="btn" type="submit">Create my message</button>
    <div id="out" aria-live="polite"></div>
@@ -253,7 +253,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  const photos=[
   ["img/loft-tall.jpg","Double-volume lounge and steel windows"],
   ["img/lounge.jpg","Green sofa, live-edge coffee table and copper lamp"],
-  ["img/bedroom.jpg","The bedroom — double bed, fresh towels, built-in wardrobes"],
+  ["img/bedroom.jpg","One of the two bedrooms, with fresh towels and built-in wardrobes"],
   ["img/lounge-wide.jpg","Window seats with a mountain view"]
  ];
  const track=document.getElementById('track');
@@ -265,15 +265,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   stairs:'<path d="M3 20h5v-4h4v-4h4V8h5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   tv:'<rect x="3" y="5" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.6"/>',
   towel:'<path d="M6 4h12v16H6zM6 9h12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 13h6M9 16h6" stroke="currentColor" stroke-width="1.6"/>',
+  bath:'<path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2m11-2 1 2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  kitchen:'<rect x="4" y="3" width="16" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16M8 6h.01M11 6h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  desk:'<path d="M2 11h20M4 11v9m16-9v9M14 11v9h6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 4h7v5H7zM10.5 9v2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   door:'<path d="M5 3h14v18H5zM12 3v18" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 12h.01M14 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'
  };
  const feats=[
   ["view","Mountain views","Floor-to-ceiling steel-framed windows across two storeys."],
-  ["stairs","Mezzanine bedroom","A floating staircase leads up to a private sleeping level."],
-  ["bed","Double bed","Upholstered headboard, crisp white linen and plenty of pillows."],
-  ["towel","Fresh towels & linen","Bath towels and bedding laundered and ready on arrival."],
-  ["door","Built-in wardrobes","Full-height cupboards so you can properly unpack."],
-  ["tv","Lounge with TV","Deep sofa, TV and window bar seating for two."]
+  ["bed","Two bedrooms","A king bed in one and a queen in the other, with crisp white linen."],
+  ["bath","Two bathrooms","Fresh bath towels laundered and ready on arrival."],
+  ["kitchen","Fully fitted kitchen","Appliances, crockery and cutlery, ready for you to cook."],
+  ["desk","Study nook","A desk set aside for laptop work and video calls."],
+  ["tv","Lounge with TV","Deep sofa, TV and window bar seating with a view."],
+  ["stairs","Double-volume loft","A steel staircase leads to the upper level."],
+  ["door","Built-in wardrobes","Full-height cupboards so you can properly unpack."]
  ];
  document.getElementById('feat').innerHTML=feats.map(([i,t,d])=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
